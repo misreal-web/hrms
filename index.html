@@ -3005,9 +3005,9 @@
       <section class="lp-form">
         <div class="logos-container" id="logosContainer">
           <!-- Logos will be loaded here dynamically -->
-          <img class="company-logo">
-          <img class="company-logo">
-          <img class="company-logo">
+          <img class="company-logo" src="https://ik.imagekit.io/xqpvt5ltj/Parrees_Logo_-_Copy-removebg-preview.png?updatedAt=1763726641086" alt="Parrees" title="Parrees">
+          <img class="company-logo" src="https://ik.imagekit.io/xqpvt5ltj/WhatsApp_Image_2025-12-03_at_5.08.01_PM-removebg-preview.png?updatedAt=1764762035141" alt="Eolith" title="Eolith">
+          <img class="company-logo" src="https://ik.imagekit.io/xqpvt5ltj/Short_RMG____00652D__00A650___09A550_-removebg-preview.png?updatedAt=1764765119195" alt="RMG" title="RMG">
         </div>
 
         <div class="login-form">
@@ -5644,33 +5644,26 @@
     });
 
 
-    function loadCompanyLogos() {
-      google.script.run
-        .withSuccessHandler(function (logos) {
-          const container = document.getElementById('logosContainer');
+    // Company logos shown on the login screen. Add, remove or reorder entries here.
+    const COMPANY_LOGOS = [
+      { name: 'Parrees', url: 'https://ik.imagekit.io/xqpvt5ltj/Parrees_Logo_-_Copy-removebg-preview.png?updatedAt=1763726641086' },
+      { name: 'Eolith', url: 'https://ik.imagekit.io/xqpvt5ltj/WhatsApp_Image_2025-12-03_at_5.08.01_PM-removebg-preview.png?updatedAt=1764762035141' },
+      { name: 'RMG', url: 'https://ik.imagekit.io/xqpvt5ltj/Short_RMG____00652D__00A650___09A550_-removebg-preview.png?updatedAt=1764765119195' }
+    ];
 
-          if (logos && logos.length > 0) {
-            let logosHTML = '';
-            logos.forEach(logo => {
-              if (logo.url) {
-                logosHTML += `
-                                <img src="${logo.url}" 
-                                    alt="${logo.name}" 
-                                    class="company-logo"
-                                    title="${logo.name}">
-                            `;
-              }
-            });
-            container.innerHTML = logosHTML;
-          } else {
-            container.innerHTML = '<p style="text-align: center; color: #666; width: 100%;">Company Logos</p>';
-          }
-        })
-        .withFailureHandler(function (error) {
-          console.error('Error loading logos:', error);
-          document.getElementById('logosContainer').innerHTML = '<p style="text-align: center; color: #666; width: 100%;">Company Logos</p>';
-        })
-        .getAllCompanyLogos();
+    function loadCompanyLogos() {
+      const container = document.getElementById('logosContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      COMPANY_LOGOS.forEach(function (logo) {
+        const img = document.createElement('img');
+        img.className = 'company-logo';
+        img.src = logo.url;
+        img.alt = logo.name;
+        img.title = logo.name;
+        img.onerror = function () { img.style.display = 'none'; };
+        container.appendChild(img);
+      });
     }
 
 
